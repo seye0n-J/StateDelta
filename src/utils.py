@@ -1,5 +1,6 @@
 import os
 import json
+import torch
 from transformers import AutoTokenizer, AutoModelForCausalLM, AutoConfig
 
 from src.models.hs_edit_models import EditQwen2ForCausalLM, EditLlamaForCausalLM
@@ -14,12 +15,12 @@ def load_only_generation_config(model_name_or_path):
 
 def load_model(model_name_or_path, load_method):
     if load_method != "sde":
-        model = AutoModelForCausalLM.from_pretrained(model_name_or_path, device_map="auto", trust_remote_code=True)
+        model = AutoModelForCausalLM.from_pretrained(model_name_or_path, device_map="auto", trust_remote_code=True, torch_dtype=torch.bfloat16)
     else:
         if "qwen" in model_name_or_path.lower():
-            model = EditQwen2ForCausalLM.from_pretrained(model_name_or_path, device_map="auto")
+            model = EditQwen2ForCausalLM.from_pretrained(model_name_or_path, device_map="auto", torch_dtype=torch.bfloat16)
         elif "llama" in model_name_or_path.lower():
-            model = EditLlamaForCausalLM.from_pretrained(model_name_or_path, device_map="auto")
+            model = EditLlamaForCausalLM.from_pretrained(model_name_or_path, device_map="auto", torch_dtype=torch.bfloat16)
         else:
             raise ValueError(f"model_name_or_path {model_name_or_path} not found in EditModel.")
     model.eval()
