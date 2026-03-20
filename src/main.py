@@ -1,5 +1,12 @@
 import os
 import sys
+
+# Ensure the project root is in sys.path so `from src.xxx` works when running
+# this script directly (e.g. via VSCode "Run Python File" or the debugger).
+_PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, _PROJECT_ROOT)
+
 import json
 import copy
 import time
@@ -173,7 +180,7 @@ if __name__ == "__main__":
             with open(args.config_file, "r") as fin:
                 config = json.load(fin)
             if config["task_type"] == "workflow":
-                config["max_new_tokens"] = config["max_new_tokens_ma"]  
+                config["max_new_tokens"] = config["max_new_tokens_ma"]
                 del config["max_new_tokens_single"]
                 del config["max_new_tokens_ma"]
             for k, v in config.items():
@@ -181,6 +188,18 @@ if __name__ == "__main__":
                     setattr(args, k, v)
         except:
             assert False, "Invalid config file"
+
+    # Resolve relative paths to absolute so the script works regardless of CWD
+    # (e.g. when launched from VSCode with a workspace root different from the
+    # project directory, or when using the VSCode debugger).
+    def _resolve(path):
+        if path and not os.path.isabs(path):
+            return os.path.join(_PROJECT_ROOT, path)
+        return path
+
+    args.sde_layer_config = _resolve(args.sde_layer_config)
+    if hasattr(args, "prompt_file") and args.prompt_file:
+        args.prompt_file = _resolve(args.prompt_file)
 
     if args.method == "sde":
         if args.edit_layer_idx is None:

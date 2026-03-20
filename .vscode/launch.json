@@ -1,0 +1,59 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "StateDelta: Debate (NL)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/main.py",
+            "cwd": "${workspaceFolder}",
+            "args": [
+                "--model_name_or_path", "meta-llama/Llama-3.1-8B-Instruct",
+                "--dataset", "gsm8k",
+                "--method", "nl",
+                "--config_file", "configs/debate.json"
+            ],
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            },
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "StateDelta: IA (NL)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/main.py",
+            "cwd": "${workspaceFolder}",
+            "args": [
+                "--model_name_or_path", "meta-llama/Llama-3.1-8B-Instruct",
+                "--dataset", "2wqa",
+                "--method", "nl",
+                "--config_file", "configs/ia.json"
+            ],
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            },
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "StateDelta: Debate (SDE)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/main.py",
+            "cwd": "${workspaceFolder}",
+            "args": [
+                "--model_name_or_path", "meta-llama/Llama-3.1-8B-Instruct",
+                "--dataset", "gsm8k",
+                "--method", "sde",
+                "--config_file", "configs/debate.json"
+            ],
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            },
+            "console": "integratedTerminal",
+            "justMyCode": false
+        }
+    ]
+}
